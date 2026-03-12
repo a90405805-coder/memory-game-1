@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>環教翻牌1號</title>
+    <link rel="stylesheet" href="style.css">
+
+<link rel="manifest" href="manifest.json">
+
+<script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./service-worker.js')
+      .then(() => console.log('PWA 已就緒'))
+      .catch((err) => console.log('註冊失敗', err));
+  }
+</script>
+
+</head>
+<body>
+
+    <h2>環教翻牌1號</h2>
+
+    <div class="timer-container">
+        目前時間：<span id="seconds">0</span> 秒
+    </div>
+
+    <p class="game-instruction">
+        翻開標章進行配對，考驗你的記憶力！<br>
+        ★ 於規定秒數內過關，即可贏得獎勵品 ★
+    </p>
+
+    <div class="game-container" id="gameBoard">
+        </div>
+
+    <div class="controls">
+        <button id="resetBtn" onclick="resetGame()">重新開始</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

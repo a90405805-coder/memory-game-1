@@ -1,0 +1,124 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: #f0f8f0;
+    font-family: "Microsoft JhengHei", sans-serif;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    padding: 1vh;
+}
+
+h2 {
+    color: #2c3e50;
+    font-size: min(3.5vh, 2rem);
+    margin-bottom: 1vh;
+}
+
+.timer-container {
+    font-size: min(2.5vh, 1.2rem);
+    font-weight: bold;
+    color: #27ae60;
+    margin-bottom: 1vh;
+    background: #ffffff;
+    padding: 0.8vh 3vh;
+    border-radius: 50px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* 遊戲說明樣式 */
+.game-instruction {
+    font-size: min(2.2vh, 1.1rem);
+    color: #d35400; /* 醒目的深橘色 */
+    text-align: center;
+    line-height: 1.4;
+    margin-bottom: 2vh;
+    font-weight: bold;
+    background-color: #fffde7;
+    padding: 5px 20px;
+    border-radius: 10px;
+    border: 1px dashed #f1c40f;
+    max-width: 80%;
+}
+
+.game-container {
+    display: grid;
+    /* 動態計算高度，確保不爆框 */
+    grid-template-columns: repeat(4, min(17vh, 180px)); 
+    grid-template-rows: repeat(3, min(17vh, 180px));
+    grid-gap: 2vh;
+    perspective: 1000px;
+}
+
+.card {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card.flipped {
+    transform: rotateY(180deg);
+}
+
+.card-front, .card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+.card-front {
+    background: linear-gradient(135deg, #27ae60, #2ecc71);
+    color: white;
+    font-size: min(7vh, 4.5rem);
+    border: 3px solid #ffffff;
+}
+
+.card-back {
+    background-color: #ffffff;
+    transform: rotateY(180deg);
+    border: 3px solid #27ae60;
+}
+
+.card-back img {
+    width: 80%;
+    height: 80%;
+    object-fit: contain;
+    user-select: none;
+}
+
+.controls {
+    margin-top: 2vh;
+}
+
+button {
+    padding: 1.2vh 5vh;
+    font-size: min(2.5vh, 1.3rem);
+    font-weight: bold;
+    background-color: #27ae60;
+    color: white;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(39, 174, 96, 0.3);
+}
+
+button:active {
+    transform: scale(0.95);
+}

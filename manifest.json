@@ -1,0 +1,21 @@
+{
+  "name": "環教翻牌1號",
+  "short_name": "環教翻牌",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#f0f8f0",
+  "theme_color": "#27ae60",
+  "orientation": "landscape",
+  "icons": [
+    {
+      "src": "1.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "1.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
